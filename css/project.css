@@ -1,0 +1,17 @@
+/* Case study pages. Colours, type and buttons come from style.css. */
+.pw{max-width:1100px}
+.phead{padding-block:130px 0}
+.phead h1{font-size:clamp(72px,15vw,210px);line-height:.86;margin:24px 0 22px;color:var(--y)}
+.lead{font-size:clamp(19px,2.1vw,25px);line-height:1.45;max-width:36em;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:44px 0;padding-block:22px;border-block:1px solid var(--line)}
+.facts dt{font-size:13px;color:#a5a097}.facts dd{margin:4px 0 0;font-weight:700}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.shot figcaption{color:#a5a097;font-size:14.5px;margin-top:12px;max-width:65ch}
+.psec{padding-top:clamp(72px,9vw,120px)}
+.psec h2{font-size:clamp(36px,5vw,64px);margin-bottom:20px;text-wrap:balance}
+.psec p{max-width:65ch;margin:0 0 16px;color:#cfcac0}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px;padding-block:30px;border-top:1px solid var(--line)}
+.prob h3{font-size:clamp(25px,2.6vw,34px);line-height:1.05}.prob p:last-child{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:36px}
+.pend{display:flex;gap:10px;flex-wrap:wrap;padding-block:clamp(64px,8vw,100px)}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.prob,.pair{grid-template-columns:minmax(0,1fr)}.phead{padding-top:110px}}

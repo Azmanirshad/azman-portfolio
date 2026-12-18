@@ -17,4 +17,4 @@ You can also just double-click `index.html` to open it in a browser.
 Fonts (Anton, Manrope, JetBrains Mono) load from Google Fonts, so you need to be online for them.
 
 ## Adding a project
-Departments live in `js/main.js` in the `depts` array. Each one currently shows "No projects filed yet".
+Departments live in `js/main.js` in the `depts` array. To file a project, add `{name, about, href}` to that department's list (see NexaOS under Business). Departments without one show "No projects filed yet". Case study pages live in `projects/`, share `css/project.css`, and keep their images in `img/<project>/`.

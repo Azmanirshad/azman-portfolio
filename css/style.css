@@ -127,6 +127,10 @@ html.pinned .view{overflow:hidden;scroll-snap-type:none}
 .in .t{display:block;color:#b6b1a7;max-width:42ch;margin:0 0 18px}
 .empty{display:inline-flex;align-items:center;gap:10px;border:1px dashed #4a4122;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#cfc8b4}
 .empty i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(255,210,31,.15);flex:none}
+.dp{cursor:pointer}.dp:has(.vl:focus-visible){outline:2px solid var(--y);outline-offset:3px}
+.dp:not(.on) .in{visibility:hidden}
+.pj{display:flex;align-items:center;gap:16px;max-width:460px;padding:14px 16px;border-radius:14px;background:var(--y);color:#111;transition:background .2s,transform .2s}.pj:hover{background:#ffe04f;transform:translateY(-2px)}
+.pj span{flex:1;font-size:14px;line-height:1.4}.pj b{display:block;font:400 26px/1.1 var(--D);text-transform:uppercase;margin-bottom:3px}.pj i{font-style:normal;font-size:20px}
 @media(max-width:760px){.acc{flex-direction:column;height:auto}.dp{min-height:64px;padding:18px 20px}.dp .vl{position:static;translate:none;writing-mode:horizontal-tb;rotate:0deg;font-size:22px;display:flex;align-items:center;gap:12px}.dp .vl small{margin:0}.dp .in{display:none;min-width:0}.dp.on .in{display:block}.dp.on .vl{display:none}.dp .bg{font-size:150px}}
 
 /* ===== 05 Journey ===== */

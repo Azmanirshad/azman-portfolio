@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexaOS case study · Azman Irshad</title>
+<meta name="description" content="NexaOS is a point-of-sale and back-office system for UK shops, with a till that keeps selling offline.">
+<meta property="og:title" content="NexaOS: a till that keeps selling offline">
+<meta property="og:description" content="A point-of-sale and back-office system for UK shops, by Azman Irshad.">
+<meta property="og:image" content="https://azmanirshad.github.io/azman-portfolio/img/nexaos/hub.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="Azman Irshad, home">AZMAN<span>.</span></a>
+  <a class="btn" href="../index.html#work">← All work</a>
+</nav>
+
+<main class="wrap pw">
+  <header class="phead">
+    <h1>NexaOS</h1>
+    <p class="lead">A shop till and back office for UK retailers. When the internet drops, the till keeps taking cash, then catches up by itself.</p>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>Personal project</dd></div>
+      <div><dt>Status</dt><dd>In progress, 2026</dd></div>
+      <div><dt>Built with</dt><dd>TypeScript, React, NestJS, PostgreSQL</dd></div>
+      <div><dt>Automated tests</dt><dd>212</dd></div>
+    </dl>
+    <figure class="shot"><img src="../img/nexaos/hub.jpg" width="2186" height="1366" alt="The NexaOS Hub: a light screen of colourful app icons such as Dashboard, Products and Stock Control">
+      <figcaption>The Hub. 19 of its 22 apps are built, and they all share the same live data.</figcaption></figure>
+  </header>
+
+  <section class="psec">
+    <h2>One system, from till to VAT</h2>
+    <p>A small shop often runs its till, stock list and accounts in separate places, and they stop agreeing. NexaOS puts them together: a sale at the till moves the stock, updates the reports and feeds the VAT figures.</p>
+    <p>It covers selling, returns, stock, buying, customers and loyalty, offers, labels, staff and finance, across several stores and companies.</p>
+    <div class="pair">
+      <figure class="shot"><img loading="lazy" src="../img/nexaos/till.jpg" width="2186" height="1366" alt="The till with three items in the basket, two offers and a coupon taken off, and £135.80 to pay"><figcaption>The till picks the best offer for each item and shows what it saved.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="../img/nexaos/dashboard.jpg" width="2186" height="1366" alt="The back-office dashboard with sales figures for the demo company"><figcaption>The back-office dashboard, with made-up demo data.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="psec">
+    <h2>The hard parts</h2>
+    <div class="prob"><h3>Selling with no connection</h3><div><p>Offline sales are encrypted and stored on the till. Each has its own ID, so resending one can never record it twice.</p><p>The server checks every sale when it arrives. If a price or discount looks wrong, it keeps the sale and asks a manager to look, because the customer has already left with the goods.</p></div></div>
+    <div class="prob"><h3>Totals that always agree</h3><div><p>The till and server run the same pricing code, and money is counted in whole pennies. A 3 for 2 saving is shared across the items, so returning one refunds exactly what was paid for it.</p></div></div>
+    <div class="prob"><h3>Keeping companies apart</h3><div><p>Several companies can use one system. PostgreSQL itself blocks one from reading another's rows, so a mistake in the app code does not expose them.</p></div></div>
+    <div class="prob"><h3>History nobody can rewrite</h3><div><p>Stock movements and completed sales cannot be edited. Mistakes are fixed with a new entry, and sensitive actions record who approved them.</p></div></div>
+    <figure class="shot"><img loading="lazy" src="../img/nexaos/offline.jpg" width="2186" height="1366" alt="The till showing a banner that it is working offline, with an offer still applied in the basket"><figcaption>Offline, with offers still working. Cards, coupons and gift cards wait for the connection.</figcaption></figure>
+  </section>
+
+  <section class="psec">
+    <h2>How it was built</h2>
+    <p>I set the direction, chose what to build and reviewed the result, working with an AI coding assistant (Claude Code) that wrote most of the code. Automated tests check the rules that matter most, such as two tills using the last coupon at the same moment.</p>
+    <p>It is not in use in a real shop. Card payments are simulated, and it has not been tested with real till hardware. Orders, deliveries and integrations are next.</p>
+  </section>
+
+  <div class="pend"><a class="btn p" href="../index.html#contact">Let's talk ↗</a><a class="btn" href="../index.html#work">← All work</a></div>
+</main>
+</body>
+</html>

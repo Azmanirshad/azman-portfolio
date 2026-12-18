@@ -6,19 +6,23 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* double ticker content for seamless loops */
 $$('.tk').forEach(t=>{t.innerHTML+=t.innerHTML});
 
-/* departments */
+/* departments: name, description, then any projects filed there */
 const depts=[
   ['Tech','Software, web apps and AI builds in Python, JavaScript and Laravel.'],
-  ['Business','Ventures, freelance work and anything run like a small business.'],
+  ['Business','Ventures, freelance work and anything run like a small business.',[
+    {name:'NexaOS',about:'A shop till and back office that keeps selling when the internet drops.',href:'projects/nexaos.html'}
+  ]],
   ['Health','Tools and builds around fitness and wellbeing.'],
   ['Security','IT support, troubleshooting and security-minded work.'],
   ['Day-to-day life','Small tools built to sort out everyday problems.'],
   ['Education','Coursework, study projects and things built while learning.']
 ];
 const acc=$('#acc');
-acc.innerHTML=depts.map(([n,b],i)=>{const k=String(i+1).padStart(2,'0');return `<button class="dp${i?'':' on'}" type="button" aria-expanded="${!i}"><span class="bg" aria-hidden="true">${k}</span><span class="vl"><small>${k}</small>${n}</span><span class="in"><small>Dept. ${k}</small><span class="h">${n}</span><span class="t">${b}</span><span class="empty"><i></i>No projects filed yet, first one incoming</span></span></button>`}).join('');
+const first=Math.max(0,depts.findIndex(d=>d[2])); /* open on a department with a project */
+const filed=ps=>ps?ps.map(p=>`<a class="pj" href="${p.href}"><span><b>${p.name}</b>${p.about}</span><i aria-hidden="true">↗</i></a>`).join(''):'<span class="empty"><i></i>No projects filed yet, first one incoming</span>';
+acc.innerHTML=depts.map(([n,b,ps],i)=>{const k=String(i+1).padStart(2,'0');return `<div class="dp${i===first?' on':''}"><span class="bg" aria-hidden="true">${k}</span><button class="vl" type="button" aria-expanded="${i===first}"><small>${k}</small>${n}</button><span class="in"><small>Dept. ${k}</small><span class="h">${n}</span><span class="t">${b}</span>${filed(ps)}</span></div>`}).join('');
 const dps=$$('.dp');
-const pick=d=>dps.forEach(x=>{const on=x===d;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});
+const pick=d=>dps.forEach(x=>{const on=x===d;x.classList.toggle('on',on);x.querySelector('.vl').setAttribute('aria-expanded',on)});
 dps.forEach(d=>{d.addEventListener('click',()=>pick(d));d.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:761px)').matches)pick(d)})});
 
 /* story words */
