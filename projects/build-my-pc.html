@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build My PC case study · Azman Irshad</title>
+<meta name="description" content="Build My PC turns a budget into a full list of PC parts that fit together, with prices for four countries.">
+<meta property="og:title" content="Build My PC: your budget, turned into a PC that fits together">
+<meta property="og:description" content="A web app that picks PC parts that work together and compares the price in four countries, by Azman Irshad.">
+<meta property="og:image" content="https://azmanirshad.github.io/azman-portfolio/img/build-my-pc/result.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/project.css">
+</head>
+<body>
+<nav>
+  <a class="logo" href="../index.html" aria-label="Azman Irshad, home">AZMAN<span>.</span></a>
+  <a class="btn" href="../index.html#work">← All work</a>
+</nav>
+
+<main class="wrap pw">
+  <header class="phead">
+    <h1>Build My PC</h1>
+    <p class="lead">Say what your PC is for and what you can spend. Get a full list of parts that fit together, and what the same PC costs in four countries.</p>
+    <div class="try"><a class="btn p" href="https://azmanirshad.github.io/pc-builder/" target="_blank" rel="noopener">Try it ↗</a><a class="btn" href="https://github.com/Azmanirshad/pc-builder" target="_blank" rel="noopener">See the code ↗</a></div>
+    <dl class="facts">
+      <div><dt>Type</dt><dd>University project, rebuilt from scratch</dd></div>
+      <div><dt>Status</dt><dd>Working demo, 2026</dd></div>
+      <div><dt>Built with</dt><dd>Python, Flask, JavaScript, Pyodide, three.js</dd></div>
+      <div><dt>Automated tests</dt><dd>35</dd></div>
+    </dl>
+    <figure class="shot"><img src="../img/build-my-pc/result.jpg" width="2186" height="1366" alt="A finished gaming PC scoring 672 of 1,000 points for £1,479.72, with a drawing of the PC beside a list of its parts and prices">
+      <figcaption>A gaming PC for a £1,500 budget. Each part opens to show its points, why it was picked and where to look for it.</figcaption></figure>
+  </header>
+
+  <section class="psec">
+    <h2>From a budget to a full build</h2>
+    <p>A PC needs about eight parts that all depend on each other. The wrong mix may not fit in the case, or may not start at all.</p>
+    <p>You choose gaming, video editing, coding or content creation, then a budget or how good the PC should be. The app tries the sensible combinations of processor, graphics card, memory and storage, completes each with parts that fit, and looks for the most points for the money.</p>
+    <div class="pair">
+      <figure class="shot"><img loading="lazy" src="../img/build-my-pc/home.jpg" width="2186" height="1366" alt="The start screen, with choices for what the PC is for, the budget and the country, next to a 3D PC taken apart with each part named"><figcaption>The 3D PC comes apart, names its parts and goes back together.</figcaption></figure>
+      <figure class="shot"><img loading="lazy" src="../img/build-my-pc/building.jpg" width="2186" height="1366" alt="The building screen, with six parts fitted into a drawing of the PC and 335 points so far"><figcaption>The building screen fits the parts that were really chosen, one by one.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="psec">
+    <h2>The hard parts</h2>
+    <div class="prob"><h3>The same socket is not enough</h3><div><p>Some processors fit a motherboard perfectly but never start in it. The app knows which processor generations each type of motherboard supports, and which need an update first.</p><p>It also checks memory, case size, cooling and power. If a spec is missing, it skips the part rather than take a risk.</p></div></div>
+    <div class="prob"><h3>Price is not quality</h3><div><p>The same part can be cheap in one country and expensive in another. Parts earn points from their specs, never their price, so a part scores the same in the UK, US, India and Sri Lanka.</p></div></div>
+    <div class="prob"><h3>Python with no server</h3><div><p>The online demo runs the same Python code inside your browser, so it is free to host. The first visit takes a little longer, and the loading bar follows the real steps.</p></div></div>
+    <figure class="shot"><img loading="lazy" src="../img/build-my-pc/checker.jpg" width="2186" height="1366" alt="The checker saying an i7 3770 will not work in a B460M D3H motherboard, because the sockets are different"><figcaption>You can also check a processor against a motherboard you already own.</figcaption></figure>
+  </section>
+
+  <section class="psec">
+    <h2>How it was built</h2>
+    <p>I decided what the app should do, how the points and countries should work and how it should look, working with an AI coding assistant (Claude Code) that wrote most of the code.</p>
+    <p>It is a demo, not a shop. Most US prices are real but saved on a set date, and prices for the other countries are marked estimates. The points rely on rough speed estimates, so they are a guide, not a lab test. A live price search is built but switched off, because each search costs money, and it has not been tried with the paid service yet.</p>
+    <p>Real shop prices outside the US are next. Parts data comes from <a href="https://github.com/buildcores/buildcores-open-db">BuildCores OpenDB</a>, US prices from <a href="https://pricify.ai">Pricify</a>, and scores for older chips from <a href="https://bottleneckpc.com/data">BottleneckPC</a>.</p>
+  </section>
+
+  <div class="pend"><a class="btn p" href="../index.html#contact">Let's talk ↗</a><a class="btn" href="../index.html#work">← All work</a></div>
+</main>
+</body>
+</html>

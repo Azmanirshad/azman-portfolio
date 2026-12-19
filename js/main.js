@@ -8,7 +8,9 @@ $$('.tk').forEach(t=>{t.innerHTML+=t.innerHTML});
 
 /* departments: name, description, then any projects filed there */
 const depts=[
-  ['Tech','Software, web apps and AI builds in Python, JavaScript and Laravel.'],
+  ['Tech','Software, web apps and AI builds in Python, JavaScript and Laravel.',[
+    {name:'Build My PC',about:'Turns a budget into a full PC build where every part fits.',href:'projects/build-my-pc.html'}
+  ]],
   ['Business','Ventures, freelance work and anything run like a small business.',[
     {name:'NexaOS',about:'A shop till and back office that keeps selling when the internet drops.',href:'projects/nexaos.html'}
   ]],

@@ -3,6 +3,8 @@
 .phead{padding-block:130px 0}
 .phead h1{font-size:clamp(72px,15vw,210px);line-height:.86;margin:24px 0 22px;color:var(--y)}
 .lead{font-size:clamp(19px,2.1vw,25px);line-height:1.45;max-width:36em;margin:0}
+.try{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.psec p a{color:var(--y)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:44px 0;padding-block:22px;border-block:1px solid var(--line)}
 .facts dt{font-size:13px;color:#a5a097}.facts dd{margin:4px 0 0;font-weight:700}
 .shot{margin:0}.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
