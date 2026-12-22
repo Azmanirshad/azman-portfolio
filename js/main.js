@@ -21,6 +21,7 @@ const depts=[
   ]],
   ['Education','Coursework, study projects and things built while learning.']
 ];
+depts.sort((a,b)=>!!b[2]-!!a[2]); /* departments with projects first, otherwise in the order above */
 const acc=$('#acc');
 const first=Math.max(0,depts.findIndex(d=>d[2])); /* open on a department with a project */
 const filed=ps=>ps?ps.map(p=>`<a class="pj" href="${p.href}"><span><b>${p.name}</b>${p.about}</span><i aria-hidden="true">↗</i></a>`).join(''):'<span class="empty"><i></i>No projects filed yet, first one incoming</span>';
