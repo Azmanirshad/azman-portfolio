@@ -16,7 +16,9 @@ const depts=[
   ]],
   ['Health','Tools and builds around fitness and wellbeing.'],
   ['Security','IT support, troubleshooting and security-minded work.'],
-  ['Day-to-day life','Small tools built to sort out everyday problems.'],
+  ['Day-to-day life','Small tools built to sort out everyday problems.',[
+    {name:'SecretSanta',about:'Runs a Secret Santa for friends anywhere, with no sign-up.',href:'projects/secret-santa.html'}
+  ]],
   ['Education','Coursework, study projects and things built while learning.']
 ];
 const acc=$('#acc');
